@@ -1,10 +1,11 @@
 from aiogram import Bot, Dispatcher, Router, F
-from aiogram.types import Message
+from aiogram.types import Message, FSInputFile
 from aiogram.filters import Command
 import asyncio
 import logging
-from decouple import config 
-token_bot = '9138127327:AAG7fZ9S0F7bntZu-nT7ZK3GbJ_4cHhOq-g'
+from decouple import config
+from datetime import datetime
+token_bot = config('TOKEN_BOT')
 bot = Bot(token=token_bot)
 
 router = Router()
@@ -20,13 +21,24 @@ async def start_handler(message: Message):
 async def hello_handler(message: Message):
     await message.answer(f'Привет. Твой телеграм ID - {message.from_user.id}')
 
-
 @router.message(Command('mem'))
 async def mem_handler(message: Message):
     photo = FSInputFile('media/image.png')
     await message.answer_photo(photo=photo, caption='описание')
 
     await bot.send_message(chat_id=995712956, text='Кто-то нажал на /mem')
+@router.message(Command('time'))
+async def time_handler(message: Message):
+    now = datetime.now()
+    current_time = now.strftime("%H:%M:%S")
+    await message.answer(f'Текущее время: {current_time}')
+
+@router.message(Command('random'))
+async def random_handler(message: Message):
+    import random
+    random_number = random.randint(1, 100)
+    await message.answer(f'Случайное число: {random_number}')
+
 
 # =============== Запуск кода ===============
 async def main():
