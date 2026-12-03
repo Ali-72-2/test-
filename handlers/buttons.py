@@ -8,6 +8,6 @@ main_buttons = ReplyKeyboardMarkup(
 )
 menu_inline = InlineKeyboardMarkup(
     inline_keyboard=[
-        [InlineKeyboardButton(text='Mem', callback_data='mem'),]
+        [InlineKeyboardButton(text='form', callback_data='form'),]
     ]
 )
