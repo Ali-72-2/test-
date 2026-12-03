@@ -1,8 +1,11 @@
 from aiogram import  Router, F
-from aiogram.types import Message, FSInputFile
+from aiogram.types import Message, FSInputFile, CallbackQuery
 from aiogram.filters import Command
 from config import bot
 import datetime
+from handlers import buttons
+
+
 
 router_commands = Router()
 
@@ -10,7 +13,7 @@ router_commands = Router()
 
 @router_commands.message(Command('start'))
 async def start_handler(message: Message):
-    await message.answer('Привет. Что хотел ?')
+    await message.answer('Привет. Что хотел ?', reply_markup=buttons.menu_inline)
 
 
 @router_commands.message(F.text == 'привет')
@@ -34,3 +37,8 @@ async def random_handler(message: Message):
     import random
     random_number = random.randint(1, 100)
     await message.answer(f'Случайное число: {random_number}')
+
+@router_commands.callback_query(F.data == 'mem')
+async def mem_inline(call: CallbackQuery):
+    photo = FSInputFile('media/image.png')
+    await call.message.answer_photo(photo=photo, caption='описание')
