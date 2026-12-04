@@ -13,5 +13,3 @@ async def add_product_db(name, price, description, photo):
     async with aiosqlite.connect(path_db) as conn:
         await conn.execute(queries.insert_product, (name, price, description, photo))
         await conn.commit()
-        async def init_db():
-        
