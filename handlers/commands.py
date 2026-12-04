@@ -42,3 +42,24 @@ async def random_handler(message: Message):
 async def mem_inline(call: CallbackQuery):
     photo = FSInputFile('media/image.png')
     await call.message.answer_photo(photo=photo, caption='описание')
+
+@router_commands.message(Command('menu'))
+async def menu_handler(message: Message):
+    await message.answer(
+        "📋 Список команд:\n\n"
+        "/start — Запустить бота\n"
+        "/menu — Показать список команд\n"
+        "/mem — Получить картинку\n"
+        "/time — Узнать текущее время\n"
+        "/random — Случайное число\n\n"
+        "Также напиши «привет», чтобы узнать свой Telegram ID.\n"
+        "Также напиши «пока», чтобы попрощаться.", reply_markup=buttons.main_buttons
+        )
+
+@router_commands.callback_query(F.data == 'about')
+async def info_inline(call: CallbackQuery):
+    await call.message.answer('Это бот для получения информации.')
+
+@router_commands.message(F.text == 'пока')
+async def bye_handler(message: Message):
+    await message.answer('До встречи!')
