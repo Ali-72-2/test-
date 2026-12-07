@@ -57,4 +57,6 @@ async def add_photo(message: Message, state: FSMContext):
     await db.add_product_db(name=data['name'], price=data['price'], description=data['description'], photo=data['photo'])
 
 
+   
+    await message.answer("Товар успешно добавлен в базу данных !")
     await state.clear()

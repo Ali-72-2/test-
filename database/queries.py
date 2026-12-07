@@ -1,4 +1,4 @@
-table_products = """
+table_product = """
     CREATE TABLE IF NOT EXISTS product (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
